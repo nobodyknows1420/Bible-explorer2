@@ -1,236 +1,43 @@
-// ==========================
-// SIMPLE WORKING VERSION (NO AI)
-// ==========================
+const places = [
+  // Christianity (Blue)
+  { name: "Vatican City", coords: [12.4534, 41.9029], color: "blue" },
+  { name: "Church of the Holy Sepulchre (Jerusalem)", coords: [35.2297, 31.7780], color: "blue" },
+  { name: "Canterbury Cathedral", coords: [1.0833, 51.2798], color: "blue" },
+  { name: "Notre-Dame Cathedral (Paris)", coords: [2.3499, 48.8529], color: "blue" },
+  { name: "St. Peter’s Basilica", coords: [12.4539, 41.9022], color: "blue" },
+  { name: "Mount of Olives", coords: [35.2433, 31.7784], color: "blue" },
 
-// 📁 FILE STRUCTURE YOU MUST CREATE:
-// bible-explorer-app/
-// ├── package.json
-// ├── public/
-// │   └── index.html
-// ├── src/
-// │   ├── index.js
-// │   └── App.js
+  // Islam (Green)
+  { name: "Mecca (Kaaba)", coords: [39.8262, 21.4225], color: "green" },
+  { name: "Medina (Prophet's Mosque)", coords: [39.6111, 24.5247], color: "green" },
+  { name: "Al-Aqsa Mosque (Jerusalem)", coords: [35.2350, 31.7767], color: "green" },
+  { name: "Sultan Ahmed Mosque (Blue Mosque)", coords: [28.9768, 41.0055], color: "green" },
+  { name: "Great Mosque of Damascus", coords: [36.3064, 33.5116], color: "green" },
 
+  // Judaism (Purple)
+  { name: "Western Wall (Jerusalem)", coords: [35.2345, 31.7767], color: "purple" },
+  { name: "Temple Mount", coords: [35.2350, 31.7780], color: "purple" },
+  { name: "Hebron (Cave of the Patriarchs)", coords: [35.0983, 31.5326], color: "purple" },
+  { name: "Safed", coords: [35.4953, 32.9646], color: "purple" },
 
-// ==========================
-// 1️⃣ src/index.js
-// ==========================
+  // Hinduism (Orange)
+  { name: "Varanasi (Ganges River)", coords: [83.0104, 25.3176], color: "orange" },
+  { name: "Tirupati Temple", coords: [79.4192, 13.6288], color: "orange" },
+  { name: "Somnath Temple", coords: [70.4012, 20.8880], color: "orange" },
+  { name: "Kedarnath Temple", coords: [79.0669, 30.7352], color: "orange" },
 
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
+  // Buddhism (Yellow)
+  { name: "Bodh Gaya", coords: [84.9910, 24.6951], color: "yellow" },
+  { name: "Lumbini (Birthplace of Buddha)", coords: [83.2760, 27.4844], color: "yellow" },
+  { name: "Shwedagon Pagoda", coords: [96.1497, 16.7983], color: "yellow" },
+  { name: "Borobudur Temple", coords: [110.2038, -7.6079], color: "yellow" },
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+  // Sikhism (Red)
+  { name: "Golden Temple (Amritsar)", coords: [74.8765, 31.6200], color: "red" },
 
-
-// ==========================
-// 2️⃣ src/App.js
-// ==========================
-
-import React, { useState } from "react";
-
-const bibleData = {
-  Jesus: {
-    title: "Jesus Christ",
-    description: "Jesus Christ is the central figure of Christianity, believed to be the Son of God and Savior. He taught love, forgiveness, and performed miracles such as healing the sick and raising the dead. He was crucified and rose again.",
-    testament: "New Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/8/8d/Christ_Pantocrator_Monastery_of_St_Catherine.jpg",
-  },
-  Mary: {
-    title: "Mary",
-    description: "Mary is the mother of Jesus and is honored for her obedience and faith. She was chosen by God to bring the Messiah into the world.",
-    testament: "New Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",
-  },
-  Peter: {
-    title: "Peter",
-    description: "One of Jesus' closest disciples, Peter became a leader of the early Church after the resurrection.",
-    testament: "New Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Saint_Peter_Rubens.jpg",
-  },
-  Paul: {
-    title: "Paul",
-    description: "Paul was an apostle who spread Christianity across the Roman world after converting from persecuting Christians.",
-    testament: "New Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/3/3c/El_Greco_-_Saint_Paul.jpg",
-  },
-  Adam: {
-    title: "Adam",
-    description: "The first human created by God, who lived in the Garden of Eden.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg",
-  },
-  Eve: {
-    title: "Eve",
-    description: "The first woman, created as Adam’s companion, who lived in Eden.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/3/3c/William_Blake_Adam_Eve.jpg",
-  },
-  Noah: {
-    title: "Noah",
-    description: "Noah built the ark and survived the great flood with his family and animals.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Noah%27s_Ark_by_Edward_Hicks.jpg",
-  },
-  Abraham: {
-    title: "Abraham",
-    description: "Father of nations who trusted God's promises and entered into covenant with Him.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Rembrandt_Abraham.jpg",
-  },
-  Moses: {
-    title: "Moses",
-    description: "Led the Israelites out of Egypt and received the Ten Commandments.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Michelangelo%27s_Moses.jpg",
-  },
-  David: {
-    title: "David",
-    description: "King of Israel who defeated Goliath and wrote many Psalms.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/3/3f/David_and_Goliath.jpg",
-  },
-  Solomon: {
-    title: "Solomon",
-    description: "Wise king of Israel who built the First Temple in Jerusalem.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/1/1d/King_Solomon.jpg",
-  },
-  Daniel: {
-    title: "Daniel",
-    description: "Faithful servant of God known for surviving the lions' den.",
-    testament: "Old Testament",
-    image: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Daniel_in_the_lions_den.jpg",
-  }
-};
-
-export default function App() {
-  const [search, setSearch] = useState("");
-  const [results, setResults] = useState([]);
-  const [selected, setSelected] = useState(null);
-
-  const handleSearch = () => {
-    const filtered = Object.keys(bibleData).filter((key) => {
-      const item = bibleData[key];
-      return (
-        key.toLowerCase().includes(search.toLowerCase()) ||
-        item.title.toLowerCase().includes(search.toLowerCase())
-      );
-    });
-
-    setResults(filtered);
-    setSelected(null);
-  };
-
-  return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(to bottom right, #1e3a8a, #3b82f6)",
-        padding: "20px",
-        fontFamily: "Comfortaa, sans-serif",
-      }}
-    >
-      <h1 style={{ color: "white", textAlign: "center" }}>
-        Bible Explorer
-      </h1>
-
-      <div style={{ maxWidth: "600px", margin: "auto" }}>
-        <input
-          style={{ width: "100%", padding: "10px" }}
-          placeholder="Search Bible people or events..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <button onClick={handleSearch} style={{ marginTop: "10px" }}>
-          Search
-        </button>
-
-        {results.map((key) => (
-          <div
-            key={key}
-            onClick={() => setSelected(bibleData[key])}
-            style={{
-              background: "white",
-              marginTop: "10px",
-              padding: "10px",
-              cursor: "pointer",
-            }}
-          >
-            {bibleData[key].title}
-          </div>
-        ))}
-
-        {selected && (
-          <div style={{ background: "white", marginTop: "20px", padding: "10px" }}>
-            <h2>{selected.title}</h2>
-            <p>{selected.testament}</p>
-            <img src={selected.image} alt="" style={{ width: "100%" }} />
-            <p>{selected.description}</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-
-// ==========================
-// 3️⃣ public/index.html
-// ==========================
-
-/*
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Bible Explorer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
-*/
-
-
-// ==========================
-// 4️⃣ package.json
-// ==========================
-
-/*
-{
-  "name": "bible-explorer-app",
-  "version": "1.0.0",
-  "private": true,
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1"
-  },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build"
-  }
-}
-*/
-
-
-// ==========================
-// 🚀 FINAL STEPS
-// ==========================
-
-// 1. Create folders + files
-// 2. Paste code into correct files
-// 3. Run:
-//    npm install
-//    npm start
-// 4. Push to GitHub
-// 5. Redeploy on Vercel
-
-// ✅ This version will WORK (no AI, no errors)
+  // Other important
+  { name: "Mount Sinai", coords: [33.9750, 28.5394], color: "white" },
+  { name: "Mount Ararat", coords: [44.2983, 39.7025], color: "white" },
+  { name: "Nazareth", coords: [35.2973, 32.6996], color: "blue" },
+  { name: "Bethlehem", coords: [35.2045, 31.7054], color: "blue" }
+];
